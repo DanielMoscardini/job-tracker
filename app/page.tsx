@@ -28,5 +28,27 @@ export default function Home() {
     load();
   }, []);
 
-  return <div></div>;
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  if (error) {
+    return <p>{error}</p>;
+  }
+
+  if (applications.length === 0) {
+    return <p>List of applications is empty</p>;
+  }
+
+  return (
+    <div>
+      <ul>
+        {applications.map((a) => (
+          <li key={a.id}>
+            {a.company} - {a.role} - {a.status}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
